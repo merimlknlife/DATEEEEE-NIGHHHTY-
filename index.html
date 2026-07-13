@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Will You? 💌</title>
+
+<!-- Google Fonts: a rounded display face for headlines + a soft body face -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ AMBIENT LAYERS (petals / hearts / sparkles / stars / butterflies) ============ -->
+<div id="ambient-layer" aria-hidden="true"></div>
+
+<!-- ============ TOP CONTROLS (persist across all screens) ============ -->
+<div class="top-controls">
+  <button id="theme-toggle" class="icon-btn" title="Toggle light / dark" aria-label="Toggle theme">🌙</button>
+  <button id="mute-toggle" class="icon-btn" title="Mute / unmute music" aria-label="Toggle sound">🔊</button>
+</div>
+
+<!-- ============ AUDIO PLACEHOLDERS ============ -->
+<!-- Replace the src="assets/audio/xxx.mp3" files with your own tracks. See README.md -->
+<audio id="audio-intro" loop preload="none"><source src="assets/audio/intro.mp3" type="audio/mpeg"></audio>
+<audio id="audio-proposal" loop preload="none"><source src="assets/audio/proposal.mp3" type="audio/mpeg"></audio>
+<audio id="audio-celebration" loop preload="none"><source src="assets/audio/celebration.mp3" type="audio/mpeg"></audio>
+<audio id="audio-activities" loop preload="none"><source src="assets/audio/activities.mp3" type="audio/mpeg"></audio>
+<audio id="audio-ending" loop preload="none"><source src="assets/audio/ending.mp3" type="audio/mpeg"></audio>
+
+<main id="app">
+
+  <!-- ================= SCREEN 0 : TAP TO BEGIN ================= -->
+  <section class="screen active" id="screen-tap" data-music="intro">
+    <div class="glass-card center-card">
+      <div class="moon" id="moon-egg" title="🌙">🌙</div>
+      <h1 class="script-heading">for you</h1>
+      <p class="subtle">a little something I made… open when you're ready</p>
+      <button class="btn btn-primary pulse" id="btn-begin">
+        <span>✨ Tap to Begin ✨</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 1 : OPENING ================= -->
+  <section class="screen" id="screen-opening" data-music="intro">
+    <div class="glass-card center-card">
+      <button class="heart-logo" id="heart-logo" title="❤️">❤️</button>
+      <h1 class="big-heading">Hey you… ❤️</h1>
+      <p class="lead-text">I have something really important to ask you…</p>
+      <button class="btn btn-primary" id="btn-to-proposal">Keep going →</button>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 2 : PROPOSAL ================= -->
+  <section class="screen" id="screen-proposal" data-music="proposal">
+    <div class="glass-card center-card">
+      <h1 class="big-heading">Would you like to<br>go on a date with me?</h1>
+      <div class="proposal-buttons" id="proposal-buttons">
+        <button class="btn btn-primary btn-yes" id="btn-yes">💖 YES</button>
+        <button class="btn btn-ghost btn-no" id="btn-no">🙄 NO</button>
+      </div>
+      <p class="tiny-note" id="no-followup" hidden>
+        If your answer is genuinely no, that's completely okay ❤️. I just wanted to ask.
+        <br>
+        <button class="btn btn-text" id="btn-no-stop">Stop asking</button>
+        <button class="btn btn-text" id="btn-no-continue">Keep teasing me 😄</button>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 3 : YES CELEBRATION ================= -->
+  <section class="screen" id="screen-yes" data-music="celebration">
+    <canvas id="confetti-canvas"></canvas>
+    <div class="glass-card center-card">
+      <h1 class="big-heading">YAYYYYYY 😭❤️</h1>
+      <p class="lead-text">I'm so excited!!</p>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 4 : ACTIVITIES ================= -->
+  <section class="screen" id="screen-activities" data-music="activities">
+    <div class="glass-card wide-card">
+      <h1 class="section-heading">Now the important question…</h1>
+      <p class="lead-text small">What should we do together? <span class="hint">(pick as many as you like)</span></p>
+
+      <div class="activity-grid" id="activity-grid">
+        <!-- populated by JS -->
+      </div>
+
+      <button class="btn btn-primary" id="btn-to-date">Next →</button>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 5 : DATE PICKER ================= -->
+  <section class="screen" id="screen-date" data-music="activities">
+    <div class="glass-card wide-card">
+      <h1 class="section-heading">When should our<br>adventure begin?</h1>
+      <div class="calendar" id="calendar">
+        <div class="calendar-header">
+          <button class="cal-nav" id="cal-prev" aria-label="Previous month">‹</button>
+          <span id="cal-month-label"></span>
+          <button class="cal-nav" id="cal-next" aria-label="Next month">›</button>
+        </div>
+        <div class="calendar-weekdays">
+          <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </div>
+      <button class="btn btn-primary" id="btn-to-time" disabled>Next →</button>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 6 : TIME PICKER ================= -->
+  <section class="screen" id="screen-time" data-music="activities">
+    <div class="glass-card center-card">
+      <h1 class="section-heading">What time<br>works best?</h1>
+
+      <div class="time-picker" id="time-picker">
+        <div class="wheel" id="wheel-hour"></div>
+        <span class="wheel-colon">:</span>
+        <div class="wheel" id="wheel-minute"></div>
+        <div class="wheel" id="wheel-meridiem"></div>
+        <div class="wheel-highlight"></div>
+      </div>
+
+      <button class="btn btn-primary" id="btn-to-final">Book our date →</button>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 7 : FINAL ================= -->
+  <section class="screen" id="screen-final" data-music="ending">
+    <div class="glass-card center-card">
+      <h1 class="big-heading">Our date has<br>officially been booked. 🎀</h1>
+      <p class="lead-text">I can't wait ❤️</p>
+
+      <div class="booking-summary" id="booking-summary"></div>
+
+      <div class="countdown-card">
+        <span class="countdown-number" id="countdown-days">--</span>
+        <span class="countdown-label">days left</span>
+      </div>
+
+      <p class="tiny-note">🌸 psst… try tapping the flower below 🌸</p>
+      <button class="flower" id="flower-egg" title="🌸">🌸</button>
+    </div>
+  </section>
+
+  <!-- Secret ending message (easter egg) -->
+  <div class="secret-overlay" id="secret-overlay" hidden>
+    <div class="glass-card center-card">
+      <p class="big-heading" style="font-size:1.6rem;">You found the hidden ending 🥹❤️</p>
+      <button class="btn btn-primary" id="btn-secret-close">Close</button>
+    </div>
+  </div>
+
+</main>
+
+<script src="js/script.js"></script>
+</body>
+</html>
