@@ -1,0 +1,600 @@
+/* ============================================================
+   WILL YOU? — a cute romantic visual-novel style proposal site
+   ------------------------------------------------------------
+   Design tokens (see README for how to customize):
+
+   Light mode:
+     --bg-a: #ffe3ef  (blush pink)
+     --bg-b: #e6e6fa  (lavender)
+     --bg-c: #d6ecff  (baby blue)
+     --accent: #ff8fb1 (main pink accent)
+     --accent-2: #b6a6f2 (lavender accent)
+     --ink: #5b4b66 (soft plum text)
+
+   Fonts:
+     Display / script feel -> 'Comfortaa' (rounded, cute)
+     Body -> 'Quicksand' (soft, legible, friendly)
+   ============================================================ */
+
+:root{
+  --bg-a: #ffe3ef;
+  --bg-b: #e9e6ff;
+  --bg-c: #dcefff;
+  --accent: #ff8fb1;
+  --accent-2: #b6a6f2;
+  --accent-3: #8fd3ff;
+  --ink: #5b4b66;
+  --ink-soft: #8a7a97;
+  --glass-bg: rgba(255,255,255,0.45);
+  --glass-border: rgba(255,255,255,0.65);
+  --shadow-color: rgba(184, 142, 190, 0.35);
+  --card-radius: 28px;
+  --btn-radius: 999px;
+  --transition-slow: 0.6s cubic-bezier(.22,.9,.32,1.2);
+}
+
+[data-theme="dark"]{
+  --bg-a: #241a35;
+  --bg-b: #2b2140;
+  --bg-c: #1c2740;
+  --accent: #ff9dc0;
+  --accent-2: #c6b6ff;
+  --accent-3: #9adcff;
+  --ink: #f3e9ff;
+  --ink-soft: #cabfe0;
+  --glass-bg: rgba(40, 30, 60, 0.45);
+  --glass-border: rgba(255,255,255,0.18);
+  --shadow-color: rgba(0,0,0,0.45);
+}
+
+*{ box-sizing: border-box; }
+
+html, body{
+  margin:0;
+  padding:0;
+  min-height:100%;
+  scroll-behavior: smooth;
+}
+
+body{
+  font-family: 'Quicksand', sans-serif;
+  color: var(--ink);
+  background: linear-gradient(160deg, var(--bg-a) 0%, var(--bg-b) 55%, var(--bg-c) 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  min-height: 100vh;
+  transition: background 0.8s ease, color 0.5s ease;
+}
+
+h1, h2, .script-heading{
+  font-family: 'Comfortaa', cursive;
+}
+
+/* ---------------- layout ---------------- */
+
+#app{
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.screen{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.98);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  min-height: 100vh;
+}
+
+.screen.active{
+  opacity: 1;
+  pointer-events: auto;
+  position: relative;
+  transform: scale(1);
+}
+
+/* ---------------- glass cards ---------------- */
+
+.glass-card{
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--card-radius);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 20px 50px -12px var(--shadow-color);
+  padding: 40px 28px;
+  text-align: center;
+  width: 100%;
+  animation: float-card 6s ease-in-out infinite;
+}
+
+@keyframes float-card{
+  0%, 100%{ transform: translateY(0px); }
+  50%{ transform: translateY(-8px); }
+}
+
+.center-card{ max-width: 420px; }
+.wide-card{ max-width: 560px; }
+
+/* ---------------- typography ---------------- */
+
+.script-heading{
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 8px 0 4px;
+}
+
+.big-heading{
+  font-size: clamp(1.6rem, 6vw, 2.3rem);
+  line-height: 1.3;
+  margin: 12px 0;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-heading{
+  font-size: clamp(1.4rem, 5.5vw, 1.9rem);
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 4px 0 14px;
+}
+
+.lead-text{
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  margin: 6px 0 22px;
+}
+.lead-text.small{ font-size: 0.95rem; }
+
+.subtle{
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin: 4px 0 26px;
+}
+
+.hint{ font-size: 0.8rem; opacity: 0.8; }
+
+.tiny-note{
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-top: 18px;
+  line-height: 1.6;
+}
+
+/* ---------------- buttons ---------------- */
+
+.btn{
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--btn-radius);
+  padding: 16px 32px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active{ transform: scale(0.94); }
+
+.btn-primary{
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  box-shadow: 0 12px 24px -8px var(--shadow-color);
+}
+.btn-primary:hover{ transform: translateY(-2px) scale(1.03); }
+.btn-primary:disabled{
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-ghost{
+  background: rgba(255,255,255,0.5);
+  color: var(--ink);
+  border: 1.5px solid var(--glass-border);
+}
+
+.btn-text{
+  background: none;
+  border: none;
+  color: var(--accent);
+  text-decoration: underline;
+  font-size: 0.9rem;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.pulse{ animation: pulse-glow 2.2s ease-in-out infinite; }
+@keyframes pulse-glow{
+  0%, 100%{ box-shadow: 0 0 0 0 rgba(255,143,177,0.5); }
+  50%{ box-shadow: 0 0 0 14px rgba(255,143,177,0); }
+}
+
+/* proposal screen buttons */
+.proposal-buttons{
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 160px;
+  position: relative;
+}
+
+.btn-no{
+  position: relative;
+  transition: transform 0.25s cubic-bezier(.3,1.5,.5,1), left 0.35s ease, top 0.35s ease;
+  will-change: transform;
+}
+
+#no-followup{
+  animation: fade-in 0.5s ease;
+}
+
+@keyframes fade-in{
+  from{ opacity: 0; transform: translateY(6px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+/* heart logo / moon / flower easter eggs */
+.heart-logo, .moon, .flower{
+  background: none;
+  border: none;
+  font-size: 2.4rem;
+  cursor: pointer;
+  display: inline-block;
+  margin-bottom: 6px;
+  animation: heartbeat 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 6px 10px var(--shadow-color));
+}
+
+.moon{ font-size: 3rem; animation: sway 4s ease-in-out infinite; }
+.flower{ font-size: 2.6rem; animation: sway 3.4s ease-in-out infinite; }
+
+@keyframes heartbeat{
+  0%, 100%{ transform: scale(1); }
+  15%{ transform: scale(1.15); }
+  30%{ transform: scale(1); }
+  45%{ transform: scale(1.1); }
+}
+@keyframes sway{
+  0%, 100%{ transform: rotate(-4deg); }
+  50%{ transform: rotate(4deg); }
+}
+
+/* ---------------- top controls ---------------- */
+
+.top-controls{
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 10px;
+  z-index: 500;
+}
+
+.icon-btn{
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px -8px var(--shadow-color);
+  transition: transform 0.2s ease;
+}
+.icon-btn:active{ transform: scale(0.9); }
+
+/* ---------------- activity cards ---------------- */
+
+.activity-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 10px 0 26px;
+}
+
+@media (min-width: 480px){
+  .activity-grid{ grid-template-columns: repeat(3, 1fr); }
+}
+
+.activity-card{
+  background: rgba(255,255,255,0.5);
+  border: 1.5px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 16px 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.activity-card .icon{ font-size: 1.8rem; }
+.activity-card .title{ font-size: 0.78rem; font-weight: 600; line-height: 1.25; }
+
+.activity-card:active{ transform: scale(0.95); }
+
+.activity-card.selected{
+  background: linear-gradient(135deg, rgba(255,143,177,0.35), rgba(182,166,242,0.35));
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255,143,177,0.35), 0 12px 24px -10px var(--shadow-color);
+  transform: translateY(-3px);
+}
+
+/* ---------------- calendar ---------------- */
+
+.calendar{
+  background: rgba(255,255,255,0.4);
+  border-radius: 20px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.calendar-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  margin-bottom: 10px;
+  padding: 0 6px;
+}
+
+.cal-nav{
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 4px 10px;
+}
+
+.calendar-weekdays{
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  font-size: 0.7rem;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+.calendar-weekdays span{ text-align: center; }
+
+.calendar-grid{
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.cal-day{
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.cal-day:hover{ background: rgba(255,143,177,0.25); }
+.cal-day.disabled{ opacity: 0.25; cursor: default; pointer-events: none; }
+.cal-day.empty{ visibility: hidden; }
+.cal-day.selected{
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font-weight: 700;
+  transform: scale(1.08);
+}
+.cal-day.today{ border: 1.5px solid var(--accent); }
+
+/* ---------------- time picker (wheel) ---------------- */
+
+.time-picker{
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 180px;
+  margin: 10px 0 30px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
+}
+
+.wheel{
+  height: 180px;
+  width: 64px;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  text-align: center;
+}
+.wheel::-webkit-scrollbar{ display: none; }
+
+.wheel .wheel-item{
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  opacity: 0.4;
+  transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.wheel .wheel-item.active-item{
+  opacity: 1;
+  color: var(--accent);
+  transform: scale(1.15);
+}
+
+.wheel-colon{ font-size: 1.6rem; font-weight: 700; color: var(--ink-soft); }
+
+.wheel-highlight{
+  position: absolute;
+  top: 60px;
+  left: 0;
+  right: 0;
+  height: 60px;
+  border-top: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+/* ---------------- booking summary + countdown ---------------- */
+
+.booking-summary{
+  background: rgba(255,255,255,0.5);
+  border-radius: 18px;
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.countdown-card{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.countdown-number{
+  font-family: 'Comfortaa', cursive;
+  font-size: 3.2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: heartbeat 3s ease-in-out infinite;
+}
+
+.countdown-label{
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------------- ambient decorative layer ---------------- */
+
+#ambient-layer{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.petal, .heart-particle, .sparkle, .star-particle, .butterfly{
+  position: absolute;
+  will-change: transform, opacity;
+  pointer-events: none;
+  user-select: none;
+}
+
+.petal{ font-size: 1.4rem; animation: fall linear forwards; }
+.heart-particle{ font-size: 1.2rem; animation: rise linear forwards; }
+.sparkle{ font-size: 1rem; animation: twinkle ease-in-out forwards; }
+.star-particle{ font-size: 1.1rem; animation: twinkle ease-in-out forwards; }
+.butterfly{ font-size: 1.6rem; animation: flutter linear forwards; }
+
+@keyframes fall{
+  0%{ transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0.9; }
+  100%{ transform: translateY(110vh) translateX(40px) rotate(360deg); opacity: 0; }
+}
+
+@keyframes rise{
+  0%{ transform: translateY(0) translateX(0) scale(0.8); opacity: 0.9; }
+  100%{ transform: translateY(-100vh) translateX(20px) scale(1.1); opacity: 0; }
+}
+
+@keyframes twinkle{
+  0%{ transform: scale(0) rotate(0deg); opacity: 0; }
+  40%{ transform: scale(1) rotate(90deg); opacity: 1; }
+  100%{ transform: scale(0) rotate(180deg); opacity: 0; }
+}
+
+@keyframes flutter{
+  0%{ transform: translate(0,0) rotate(0deg); opacity: 1; }
+  25%{ transform: translate(30px,-40px) rotate(15deg); }
+  50%{ transform: translate(-20px,-90px) rotate(-10deg); }
+  75%{ transform: translate(40px,-140px) rotate(12deg); }
+  100%{ transform: translate(0,-200px) rotate(0deg); opacity: 0; }
+}
+
+/* ---------------- confetti canvas ---------------- */
+
+#confetti-canvas{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+/* ---------------- secret overlay ---------------- */
+
+.secret-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 900;
+  padding: 24px;
+  animation: fade-in 0.4s ease;
+}
+
+/* ---------------- reduced motion ---------------- */
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------------- focus visibility for accessibility ---------------- */
+
+button:focus-visible{
+  outline: 3px solid var(--accent-3);
+  outline-offset: 3px;
+}
+
+/* ---------------- small screens fine-tuning ---------------- */
+
+@media (max-width: 360px){
+  .glass-card{ padding: 30px 18px; }
+  .btn{ padding: 14px 22px; font-size: 0.92rem; }
+}
+
+
+/* Fix native hidden attribute for overlays and messages */
+[hidden] { display: none !important; }
